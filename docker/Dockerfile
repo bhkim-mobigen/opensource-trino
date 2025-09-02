@@ -15,12 +15,11 @@ RUN ln -sf /usr/share/zoneinfo/Asia/Seoul /etc/localtime && dnf install -y tzdat
 ENV TZ=Asia/Seoul
 
 # java 설치
-COPY ../java22 /java22
-RUN tar -zxvf /java22/openjdk-22.0.2_linux-x64_bin.tar.gz -C /usr/lib/jvm/
-RUN echo 'export JAVA_HOME=/usr/lib/jvm/jdk-22.0.2' >> /root/.bashrc
+COPY ../java24 /java24
+RUN tar -zxvf /java24/openjdk-24.0.2_linux-x64_bin.tar.gz -C /usr/lib/jvm/
+RUN echo 'export JAVA_HOME=/usr/lib/jvm/jdk-24.0.2' >> /root/.bashrc
 RUN echo 'export PATH=$JAVA_HOME/bin:$PATH' >> /root/.bashrc
 RUN source /root/.bashrc
-RUN java -version
 
 # bashrc 설정 추가
 RUN echo 'alias ll="ls -alF --color=auto"' >> /root/.bashrc
@@ -42,6 +41,7 @@ RUN mkdir /trino-server-455/data
 
 #volume 구성을 위한 기본 복제
 RUN mkdir /defaultfile
+
 RUN mkdir /defaultfile/trino-server-455
 
 #설정 파일 안으로
