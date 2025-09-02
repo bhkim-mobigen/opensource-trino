@@ -15,9 +15,11 @@ RUN ln -sf /usr/share/zoneinfo/Asia/Seoul /etc/localtime && dnf install -y tzdat
 ENV TZ=Asia/Seoul
 
 # java 설치
-COPY ../java21 /java21
-RUN dnf install /java21/*.rpm -y
-RUN alternatives --set java /usr/lib/jvm/java-21-openjdk-21.0.6.0.7-1.el8.x86_64/bin/java
+COPY ../java22 /java22
+RUN tar -zxvf /java22/openjdk-22.0.2_linux-x64_bin.tar.gz -C /usr/lib/jvm/
+RUN echo 'export JAVA_HOME=/usr/lib/jvm/jdk-22.0.2' >> /root/.bashrc
+RUN echo 'export PATH=$JAVA_HOME/bin:$PATH' >> /root/.bashrc
+RUN source /root/.bashrc
 RUN java -version
 
 # bashrc 설정 추가
