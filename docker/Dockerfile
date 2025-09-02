@@ -19,7 +19,9 @@ COPY ../java24 /java24
 RUN tar -zxvf /java24/openjdk-24.0.2_linux-x64_bin.tar.gz -C /usr/lib/jvm/
 RUN echo 'export JAVA_HOME=/usr/lib/jvm/jdk-24.0.2' >> /root/.bashrc
 RUN echo 'export PATH=$JAVA_HOME/bin:$PATH' >> /root/.bashrc
-RUN source /root/.bashrc
+ENV JAVA_HOME=/usr/lib/jvm/jdk-24.0.2
+ENV PATH=$JAVA_HOME/bin:$PATH
+RUN java -version
 
 # bashrc 설정 추가
 RUN echo 'alias ll="ls -alF --color=auto"' >> /root/.bashrc
