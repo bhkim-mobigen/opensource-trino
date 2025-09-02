@@ -1,0 +1,17 @@
+version: '0.1'
+
+services:
+  trino:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile
+    image: data-catalog-trino:$IMG_VERSION
+    container_name: trino
+    ports:
+      - "8080:8080"
+    volumes:
+      - $DATA_CATALOG_SOLUTION_DATA/trino/etc:/trino-server-455/etc
+      - $DATA_CATALOG_SOLUTION_DATA/trino/logs:/trino-server-455/data/var
+      - /etc/hosts:/etc/hosts
+    working_dir: /trino-server-455
+    command: ["sh", "-c", "set -e;/entrypoint.sh"]
