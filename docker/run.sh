@@ -8,6 +8,9 @@ cd $DIR/..
 
 export_config # check config values
 
+export DATA_CATALOG_SOLUTION_DATA=/DATA_CATALOG/data
+export IMG_VERSION=0.6
+
 if [ -z "$1" ]; then
     docker-compose -f docker/docker-compose.yml up -d
 else
