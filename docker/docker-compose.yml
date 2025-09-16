@@ -1,12 +1,12 @@
 version: '0.6'
 
 services:
-  trino:
+  data-catalog-trino:
     build:
       context: ../
       dockerfile: docker/Dockerfile
     image: data-catalog-trino:$IMG_VERSION
-    container_name: trino
+    container_name: data-catalog-trino
     ports:
       - "8080:8080"
     volumes:
